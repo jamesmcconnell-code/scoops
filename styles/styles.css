@@ -192,6 +192,12 @@ p.button-wrapper {
   margin: 12px 0;
 }
 
+/* italic in the doc only marks a secondary button; don't render it slanted */
+em > a.button,
+a.button em {
+  font-style: normal;
+}
+
 a.button:any-link,
 button.button {
   box-sizing: border-box;
@@ -221,12 +227,6 @@ button.button {
 a.button:hover,
 a.button:focus-visible {
   transform: translateY(-1px);
-}
-
-/* italic in the doc only marks a secondary button; don't render it slanted */
-em > a.button,
-a.button em {
-  font-style: normal;
 }
 
 a.button[aria-disabled="true"],
@@ -335,6 +335,42 @@ main > .section[id] {
   }
 }
 
+/* ---------- columns block (spotlight section) ---------- */
+main .columns img {
+  border-radius: var(--scoops-radius);
+  box-shadow: var(--scoops-shadow);
+}
+
+main .columns h2 {
+  margin-top: 0;
+}
+
+main .columns p {
+  color: var(--scoops-muted);
+}
+
+main .columns ul {
+  padding: 0;
+  list-style: none;
+}
+
+main .columns li {
+  position: relative;
+  padding-left: 32px;
+  margin-top: 12px;
+}
+
+main .columns li::before {
+  content: '';
+  position: absolute;
+  top: 0.45em;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--scoops-royal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 11px no-repeat;
+}
+
 /* ---------- section metadata styles ---------- */
 
 /* Style: center */
@@ -437,40 +473,4 @@ main .section.doc ul {
 
 main .section.doc li + li {
   margin-top: 6px;
-}
-
-/* ---------- columns block (spotlight section) ---------- */
-main .columns img {
-  border-radius: var(--scoops-radius);
-  box-shadow: var(--scoops-shadow);
-}
-
-main .columns h2 {
-  margin-top: 0;
-}
-
-main .columns p {
-  color: var(--scoops-muted);
-}
-
-main .columns ul {
-  padding: 0;
-  list-style: none;
-}
-
-main .columns li {
-  position: relative;
-  padding-left: 32px;
-  margin-top: 12px;
-}
-
-main .columns li::before {
-  content: '';
-  position: absolute;
-  top: 0.45em;
-  left: 0;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--scoops-royal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 11px no-repeat;
 }
