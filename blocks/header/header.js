@@ -3,7 +3,7 @@ import { loadFragment } from '../fragment/fragment.js';
 
 // media query match that indicates mobile/tablet width
 const isDesktop = window.matchMedia('(min-width: 900px)');
-
+console.log('Hello Scoops!')
 /**
  * Closes the open nav dropdown (desktop) or the nav menu (mobile) on Escape
  * @param {KeyboardEvent} e keydown event
