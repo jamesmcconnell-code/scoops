@@ -1,20 +1,62 @@
+/* Footer: navy band with links and copyright */
 footer {
-  background-color: var(--light-color);
+  background-color: var(--scoops-navy);
+  color: rgb(255 255 255 / 70%);
   font-size: var(--body-font-size-xs);
+  border-top: 1px solid rgb(255 255 255 / 10%);
 }
 
 footer .footer > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
   margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+  max-width: 1264px;
+  padding: 40px 24px;
+}
+
+@media (width >= 900px) {
+  footer .footer > div {
+    padding: 48px 40px;
+  }
+}
+
+footer .footer .section {
+  display: contents;
+}
+
+footer .footer .default-content-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  width: 100%;
 }
 
 footer .footer p {
   margin: 0;
 }
 
-@media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
-  }
+footer .footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+footer .footer a:any-link {
+  color: #fff;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+footer .footer a:hover {
+  color: var(--scoops-tan-deep);
 }

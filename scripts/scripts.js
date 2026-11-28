@@ -12,6 +12,19 @@ import {
   buildBlock,
 } from './aem.js';
 
+const LEGACY_HASH_REDIRECTS = {
+  '#support': '/support',
+  '#privacy-policy': '/privacy-policy',
+};
+
+(() => {
+  const { pathname, hash } = window.location;
+  const target = LEGACY_HASH_REDIRECTS[hash.toLowerCase()];
+  if (target && (pathname === '/' || pathname === '/index')) {
+    window.location.replace(target);
+  }
+})();
+
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
   const innerTT = window.trustedTypes.createPolicy('tt-inner', {
     createHTML: (s) => s, // avoid stack overflow
@@ -151,6 +164,7 @@ export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
+  main.querySelectorAll('.section[data-id]').forEach((section) => { section.id = section.dataset.id; });
   decorateBlocks(main);
   decorateButtons(main);
 }
