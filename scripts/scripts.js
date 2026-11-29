@@ -202,6 +202,15 @@ async function loadLazy(doc) {
 
   const main = doc.querySelector('main');
   await loadSections(main);
+  
+  // Turns every link to an .mp4 on the page into a looping phone-framed demo video.
+  if (main.querySelector('a[href*=".mp4"]')) {
+    const [{ decoratePhoneVideos }] = await Promise.all([
+      import('../blocks/video/video.js'),
+      loadCSS(`${window.hlx.codeBasePath}/blocks/video/video.css`),
+    ]);
+    decoratePhoneVideos(main);
+  }
 
   const { hash } = window.location;
   const element = hash ? doc.getElementById(hash.substring(1)) : false;
