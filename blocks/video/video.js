@@ -83,7 +83,7 @@ export function buildPhoneVideo(href, caption) {
   toggle.className = 'phone-video-toggle';
   toggle.setAttribute('aria-label', 'Pause demo');
   const sync = () => {
-    const paused = video.paused;
+    const { paused } = video;
     toggle.classList.toggle('is-paused', paused);
     toggle.setAttribute('aria-label', paused ? 'Play demo' : 'Pause demo');
   };
